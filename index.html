@@ -367,8 +367,8 @@ function bandLuma(ctx, st, W, H){
     return sum/n;
   }catch(e){ return 255; }
 }
-function strokePath(ctx, len, h, r, top, bot){
-  const sk=h*0.28, jt=()=>(r()-.5)*h*0.07, n=Math.max(2,Math.round(len/40));
+function strokePath(ctx, len, h, r, top, bot, jit=0.07){
+  const sk=h*0.28, jt=()=>(r()-.5)*h*jit, n=Math.max(2,Math.round(len/40));
   ctx.beginPath();
   ctx.moveTo(-h*0.12+sk*(top+.5), top*h+jt());
   for(let k=1;k<=n;k++) ctx.lineTo(len*k/n+(k===n?h*0.12:0), top*h+jt());
@@ -389,7 +389,7 @@ function drawStroke(ctx, st, W, H, i){
     // 어두운 배경: 은은한 노란 빛 + 글자 아래 선명한 형광 밑줄
     strokePath(ctx,len,h,rand(seed),-.5,.5);
     ctx.globalCompositeOperation='screen'; ctx.fillStyle='rgba(255,210,0,0.22)'; ctx.fill();
-    strokePath(ctx,len,h,rand(seed+7),.30,.50);
+    strokePath(ctx,len,h,rand(seed+7),.39,.46,.015);
     ctx.globalCompositeOperation='source-over'; ctx.fillStyle='rgba(255,221,40,0.97)'; ctx.fill();
   }
   ctx.restore();
